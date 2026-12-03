@@ -19,6 +19,10 @@ def prepare_url(raw: str) -> tuple[str, dict]:
     connect_args: dict = {}
     driver = url.drivername
     if driver.startswith("sqlite"):
+        database = url.database
+        if database and database != ":memory:":
+            parent = os.path.dirname(os.path.abspath(database))
+            os.makedirs(parent, exist_ok=True)
         return url.set(drivername="sqlite+aiosqlite").render_as_string(hide_password=False), connect_args
 
     if driver in ("postgres", "postgresql", "postgresql+psycopg2", "postgresql+psycopg"):
