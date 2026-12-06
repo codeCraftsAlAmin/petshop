@@ -32,13 +32,13 @@ class Settings(BaseSettings):
     smtp_port: int = 587
     smtp_user: str = ""
     smtp_password: str = ""
-    smtp_from: str = "Petshop <no-reply@localhost>"
+    smtp_from: str = "PetMart <no-reply@localhost>"
 
     cloudinary_cloud_name: str = ""
     cloudinary_api_key: str = ""
     cloudinary_api_secret: str = ""
 
-    shop_name: str = "Petshop Sylhet"
+    shop_name: str = "PetMart"
     # International format without "+", for example 8801XXXXXXXXX.
     whatsapp_number: str = ""
 

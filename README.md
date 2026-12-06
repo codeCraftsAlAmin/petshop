@@ -1,4 +1,4 @@
-# Petshop Sylhet
+# PetMart
 
 Pet food and accessories shop for Sylhet. Customers browse, fill a cart, and send the order on WhatsApp.
 Payment is Cash on Delivery. The owner confirms each order on WhatsApp and manages everything from an admin area.
@@ -16,8 +16,7 @@ pip install -r requirements-dev.txt
 cp .env.example .env                                  # set SECRET_KEY (see the comment in the file)
 alembic upgrade head
 python -m scripts.seed_demo                           # demo products + demo accounts (never on production)
-uvicorn app.main:app --reload
-http://127.0.0.1:8000/api/docs
+uvicorn app.main:app --reload --port 8000
 
 # Frontend
 cd frontend

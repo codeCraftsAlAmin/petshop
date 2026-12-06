@@ -41,7 +41,7 @@ def create_app() -> FastAPI:
     settings = get_settings()
     docs = not settings.is_production
     app = FastAPI(
-        title="Petshop API",
+        title="PetMart API",
         lifespan=lifespan,
         docs_url="/api/docs" if docs else None,
         redoc_url=None,

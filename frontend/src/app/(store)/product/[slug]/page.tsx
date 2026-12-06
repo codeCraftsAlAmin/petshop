@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!product) return { title: "Product not found" };
   return {
     title: product.name,
-    description: product.description.slice(0, 155) || `${product.name} at Petshop Sylhet`,
+    description: product.description.slice(0, 155) || `${product.name} at PetMart`,
     openGraph: product.image_url ? { images: [product.image_url] } : undefined,
   };
 }

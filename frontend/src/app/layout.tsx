@@ -16,27 +16,16 @@ const SITE = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
-  title: {
-    default: "Petshop Sylhet — pet food & supplies",
-    template: "%s · Petshop Sylhet",
-  },
+  title: { default: "PetMart — pet food & supplies", template: "%s · PetMart" },
   description:
     "Cat, dog and bird food, accessories and hygiene supplies in Sylhet. Order online, confirm on WhatsApp, pay with Cash on Delivery.",
-  openGraph: { type: "website", siteName: "Petshop Sylhet", locale: "en_BD" },
+  openGraph: { type: "website", siteName: "PetMart", locale: "en_BD" },
   robots: { index: true, follow: true },
 };
 
-export const viewport: Viewport = {
-  themeColor: "#3a1742",
-  width: "device-width",
-  initialScale: 1,
-};
+export const viewport: Viewport = { themeColor: "#3a1742", width: "device-width", initialScale: 1 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={body.variable}>
       <body className="flex min-h-dvh flex-col" suppressHydrationWarning>
@@ -47,7 +36,9 @@ export default function RootLayout({
           Skip to content
         </a>
         <AuthProvider>
-          <ToastProvider>{children}</ToastProvider>
+          <ToastProvider>
+            {children}
+          </ToastProvider>
         </AuthProvider>
       </body>
     </html>

@@ -7,11 +7,11 @@ export default async function StoreLayout({ children }: { children: React.ReactN
   const settings = await getSettings();
   return (
     <SmoothScroll>
-      <Header shopName={settings?.shop_name || "Petshop Sylhet"} />
+      <Header shopName={settings?.shop_name || "PetMart"} />
       <main id="main" className="flex-1">
         {children}
       </main>
-      <Footer shopName={settings?.shop_name || "Petshop Sylhet"} whatsapp={settings?.whatsapp_number || ""} />
+      <Footer shopName={settings?.shop_name || "PetMart"} whatsapp={settings?.whatsapp_number || ""} />
     </SmoothScroll>
   );
 }
