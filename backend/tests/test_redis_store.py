@@ -55,3 +55,22 @@ async def test_set_membership_and_expiry(store):
     await store.sadd("s", "a", 60)
     await store.sadd("s", "b", 60)
     assert await store.smembers("s") == {"a", "b"}
+
+
+async def test_catalog_cache_falls_back_when_redis_is_down():
+    """A broken cache must not take the shop down: the catalog is read from the database instead."""
+    import redis.exceptions
+
+    from app.cache import cached_json
+
+    class BrokenStore:
+        async def get(self, key):
+            raise redis.exceptions.ConnectionError("Redis is down")
+
+        async def set(self, key, value, ttl):
+            raise redis.exceptions.ConnectionError("Redis is down")
+
+    async def loader():
+        return {"items": [1, 2, 3]}
+
+    assert await cached_json(BrokenStore(), "products", 60, loader) == {"items": [1, 2, 3]}

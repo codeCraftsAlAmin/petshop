@@ -32,6 +32,7 @@ export function Modal({
     <dialog
       ref={ref}
       aria-labelledby={titleId}
+      data-lenis-prevent
       onCancel={(e) => {
         e.preventDefault();
         onClose();

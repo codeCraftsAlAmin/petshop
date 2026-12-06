@@ -1,6 +1,8 @@
 import { ArrowRight, BadgeCheck, Bird, Cat, Dog, MessageCircle, ShoppingBasket, Truck, Wallet } from "lucide-react";
 import Link from "next/link";
 import { ProductGrid } from "@/components/product-card";
+import { Typewriter } from "@/components/typewriter";
+import { Reveal } from "@/components/reveal";
 import { GROUP_LABELS } from "@/lib/format";
 import { getCategories, getProducts } from "@/lib/server-api";
 import type { Group } from "@/lib/types";
@@ -37,7 +39,7 @@ export default async function HomePage() {
           <div>
             <p className="badge bg-cyan-400 text-aubergine-950">Delivering across Sylhet</p>
             <h1 className="mt-5 text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
-              Everything your pet needs, at your door.
+              <Typewriter text="Everything your pet needs, at your door." />
             </h1>
             <p className="mt-5 max-w-xl text-lg text-aubergine-200">
               Quality food, toys and care supplies for cats, dogs and birds. Order in a minute, confirm on WhatsApp and pay when it arrives.
@@ -84,14 +86,14 @@ export default async function HomePage() {
       </section>
 
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
-        <div className="mb-6 flex items-end justify-between gap-4">
+        <Reveal className="mb-6 flex items-end justify-between gap-4">
           <h2 className="text-2xl font-extrabold tracking-tight text-aubergine-900 sm:text-3xl">Popular right now</h2>
           <Link href="/shop" className="text-sm font-bold text-cyan-700 underline-offset-4 hover:underline">
             See everything
           </Link>
-        </div>
+        </Reveal>
         {featured && featured.items.length > 0 ? (
-          <ProductGrid products={featured.items} />
+          <ProductGrid products={featured.items} revealFrom={4} />
         ) : (
           <div className="card px-6 py-12 text-center text-ink-soft">
             {featured === null ? "The shop is waking up. Please refresh in a few seconds." : "New products are on their way."}
@@ -102,12 +104,14 @@ export default async function HomePage() {
       {groups.some((g) => g.items.length > 0) ? (
         <section className="bg-cream-200/60 py-14">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
-            <h2 className="mb-8 text-2xl font-extrabold tracking-tight text-aubergine-900 sm:text-3xl">Shop by category</h2>
+            <Reveal>
+              <h2 className="mb-8 text-2xl font-extrabold tracking-tight text-aubergine-900 sm:text-3xl">Shop by category</h2>
+            </Reveal>
             <div className="grid gap-5 md:grid-cols-3">
               {groups
                 .filter((g) => g.items.length > 0)
-                .map(({ group, items }) => (
-                  <div key={group} className="card p-6">
+                .map(({ group, items }, i) => (
+                  <Reveal key={group} delay={i * 110} className="card p-6">
                     <h3 className="text-lg font-extrabold text-aubergine-800">{GROUP_LABELS[group]}</h3>
                     <ul className="mt-4 space-y-1">
                       {items.map((c) => (
@@ -122,7 +126,7 @@ export default async function HomePage() {
                         </li>
                       ))}
                     </ul>
-                  </div>
+                  </Reveal>
                 ))}
             </div>
           </div>
@@ -130,17 +134,19 @@ export default async function HomePage() {
       ) : null}
 
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
-        <h2 className="text-center text-2xl font-extrabold tracking-tight text-aubergine-900 sm:text-3xl">How ordering works</h2>
+        <Reveal>
+          <h2 className="text-center text-2xl font-extrabold tracking-tight text-aubergine-900 sm:text-3xl">How ordering works</h2>
+        </Reveal>
         <ol className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {STEPS.map(({ Icon, title, text }, i) => (
-            <li key={title} className="card relative p-6 pt-8">
+            <Reveal as="li" key={title} delay={i * 110} className="card relative p-6 pt-8">
               <span className="absolute -top-4 left-6 grid size-9 place-items-center rounded-full bg-aubergine-800 text-sm font-extrabold text-white">
                 {i + 1}
               </span>
               <Icon size={28} className="text-cyan-700" aria-hidden />
               <h3 className="mt-3 font-extrabold text-aubergine-900">{title}</h3>
               <p className="mt-1 text-sm text-ink-soft">{text}</p>
-            </li>
+            </Reveal>
           ))}
         </ol>
       </section>

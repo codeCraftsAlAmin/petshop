@@ -4,6 +4,7 @@ import type { Product } from "@/lib/types";
 import { QuickAdd } from "./add-to-cart";
 import { ProductImage } from "./product-image";
 import { Price } from "./ui";
+import { Reveal } from "@/components/reveal";
 
 export function ProductCard({ product, priority = false }: { product: Product; priority?: boolean }) {
   return (
@@ -37,14 +38,21 @@ export function ProductCard({ product, priority = false }: { product: Product; p
   );
 }
 
-export function ProductGrid({ products }: { products: Product[] }) {
+/** `revealFrom`: cards from this position on ease in as they scroll into view (keep the first row instant for fast loading). */
+export function ProductGrid({ products, revealFrom = Number.POSITIVE_INFINITY }: { products: Product[]; revealFrom?: number }) {
   return (
     <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
-      {products.map((p, i) => (
-        <li key={p.id} className="contents">
-          <ProductCard product={p} priority={i < 4} />
-        </li>
-      ))}
+      {products.map((p, i) =>
+        i >= revealFrom ? (
+          <Reveal key={p.id} as="li" delay={(i % 4) * 90} className="flex *:min-w-0 *:flex-1">
+            <ProductCard product={p} priority={false} />
+          </Reveal>
+        ) : (
+          <li key={p.id} className="contents">
+            <ProductCard product={p} priority={i < 4} />
+          </li>
+        ),
+      )}
     </ul>
   );
 }

@@ -193,7 +193,7 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
             />
           ) : (
             <>
-              <ProductGrid products={result.items} />
+              <ProductGrid products={result.items} revealFrom={8} />
               <Pagination page={result.page} pages={result.pages} href={(n) => href({ page: n > 1 ? String(n) : undefined })} />
             </>
           )}

@@ -7,12 +7,15 @@ development and tests; production refuses to start without Redis (see config.py)
 from __future__ import annotations
 
 import json
+import logging
 import time
 import uuid
 from collections.abc import Awaitable, Callable
 from typing import Any
 
 import redis.asyncio as aioredis
+
+log = logging.getLogger("petshop.cache")
 
 # Sliding-window rate limit. Uses Redis TIME so every app instance agrees on "now".
 RATE_LIMIT_LUA = """
@@ -206,14 +209,25 @@ CATALOG_VERSION_KEY = "catalog:version"
 
 
 async def cached_json(store: Store, key: str, ttl: int, loader: Callable[[], Awaitable[Any]]) -> Any:
-    """Cache a JSON-serialisable result. Bumping the catalog version invalidates every entry."""
-    version = await store.get(CATALOG_VERSION_KEY) or "0"
-    full_key = f"catalog:{version}:{key}"
-    hit = await store.get(full_key)
-    if hit is not None:
-        return json.loads(hit)
+    """Cache a JSON-serialisable result. Bumping the catalog version invalidates every entry.
+
+    The cache is only an optimisation: if Redis is slow or down, the shop falls back to the database.
+    """
+    full_key = key
+    try:
+        version = await store.get(CATALOG_VERSION_KEY) or "0"
+        full_key = f"catalog:{version}:{key}"
+        hit = await store.get(full_key)
+        if hit is not None:
+            return json.loads(hit)
+    except (aioredis.RedisError, OSError):
+        log.warning("Catalog cache unavailable, reading from the database", exc_info=True)
+        return await loader()
     value = await loader()
-    await store.set(full_key, json.dumps(value, default=str), ttl)
+    try:
+        await store.set(full_key, json.dumps(value, default=str), ttl)
+    except (aioredis.RedisError, OSError):
+        log.warning("Could not write to the catalog cache", exc_info=True)
     return value
 
 

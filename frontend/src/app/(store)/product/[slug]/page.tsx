@@ -108,7 +108,7 @@ export default async function ProductPage({ params }: Props) {
           <h2 id="related" className="mb-6 text-2xl font-extrabold tracking-tight text-aubergine-900">
             You might also like
           </h2>
-          <ProductGrid products={product.related.slice(0, 4)} />
+          <ProductGrid products={product.related.slice(0, 4)} revealFrom={0} />
         </section>
       ) : null}
     </div>

@@ -227,3 +227,40 @@ dialog::backdrop {
   background: rgb(30 11 32 / 0.6);
   backdrop-filter: blur(2px);
 }
+
+/* Scroll reveal: content eases in once as it enters the screen (see components/reveal.tsx). */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Typewriter headline: characters appear one by one */
+.tw-char {
+  opacity: 0;
+  animation: tw-in 0.01s linear forwards;
+}
+@keyframes tw-in {
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tw-char {
+    opacity: 1;
+    animation: none;
+  }
+}
