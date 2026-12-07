@@ -34,8 +34,10 @@
   --color-success: #1d7a4b;
   --color-warn: #8a5a00;
 
-  --shadow-card: 0 1px 2px rgb(43 16 48 / 0.06), 0 8px 24px -14px rgb(43 16 48 / 0.28);
-  --shadow-lift: 0 2px 4px rgb(43 16 48 / 0.08), 0 18px 36px -16px rgb(43 16 48 / 0.38);
+  --shadow-card:
+    0 1px 2px rgb(43 16 48 / 0.06), 0 8px 24px -14px rgb(43 16 48 / 0.28);
+  --shadow-lift:
+    0 2px 4px rgb(43 16 48 / 0.08), 0 18px 36px -16px rgb(43 16 48 / 0.38);
 }
 
 :root {
@@ -113,40 +115,50 @@ body {
     background: var(--color-aubergine-800);
     color: #fff;
   }
-  .btn-primary:hover:not(:disabled) {
-    background: var(--color-aubergine-700);
+  @media (hover: hover) {
+    .btn-primary:hover:not(:disabled) {
+      background: var(--color-aubergine-700);
+    }
   }
   .btn-accent {
     background: var(--color-cyan-400);
     color: var(--color-aubergine-950);
   }
-  .btn-accent:hover:not(:disabled) {
-    background: var(--color-cyan-300);
+  @media (hover: hover) {
+    .btn-accent:hover:not(:disabled) {
+      background: var(--color-cyan-300);
+    }
   }
   .btn-outline {
     background: transparent;
     border-color: var(--color-aubergine-800);
     color: var(--color-aubergine-800);
   }
-  .btn-outline:hover:not(:disabled) {
-    background: var(--color-aubergine-800);
-    color: #fff;
+  @media (hover: hover) {
+    .btn-outline:hover:not(:disabled) {
+      background: var(--color-aubergine-800);
+      color: #fff;
+    }
   }
   .btn-ghost {
     background: transparent;
     color: var(--color-aubergine-800);
   }
-  .btn-ghost:hover:not(:disabled) {
-    background: var(--color-aubergine-100);
+  @media (hover: hover) {
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--color-aubergine-100);
+    }
   }
   .btn-danger {
     background: transparent;
     border-color: var(--color-danger);
     color: var(--color-danger);
   }
-  .btn-danger:hover:not(:disabled) {
-    background: var(--color-danger);
-    color: #fff;
+  @media (hover: hover) {
+    .btn-danger:hover:not(:disabled) {
+      background: var(--color-danger);
+      color: #fff;
+    }
   }
   .btn-sm {
     min-height: 2.25rem;
@@ -186,8 +198,10 @@ body {
   .field::placeholder {
     color: #9a8a9e;
   }
-  .field:hover {
-    border-color: var(--color-aubergine-500);
+  @media (hover: hover) {
+    .field:hover {
+      border-color: var(--color-aubergine-500);
+    }
   }
   .field:focus-visible {
     outline: none;
@@ -221,7 +235,12 @@ body {
   }
 
   .skeleton {
-    background: linear-gradient(90deg, var(--color-cream-200) 25%, var(--color-cream-50) 50%, var(--color-cream-200) 75%);
+    background: linear-gradient(
+      90deg,
+      var(--color-cream-200) 25%,
+      var(--color-cream-50) 50%,
+      var(--color-cream-200) 75%
+    );
     background-size: 200% 100%;
     animation: shimmer 1.4s infinite linear;
     border-radius: 14px;

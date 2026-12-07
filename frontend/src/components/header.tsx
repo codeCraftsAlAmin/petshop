@@ -1,6 +1,7 @@
-import { Menu, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import Link from "next/link";
 import { AccountMenu, CartLink } from "./header-client";
+import { MobileMenu, MobileSearch } from "./mobile-nav";
 
 const NAV = [
   { href: "/shop?pet_type=cat", label: "Cats" },
@@ -31,21 +32,7 @@ export function Header({ shopName }: { shopName: string }) {
   return (
     <header className="sticky top-0 z-40 bg-aubergine-800 text-white shadow-[0_1px_0_rgb(255_255_255/0.08)]">
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 sm:px-6">
-        <details className="group relative lg:hidden">
-          <summary className="btn btn-ghost btn-icon list-none text-white hover:bg-white/10 [&::-webkit-details-marker]:hidden" aria-label="Menu">
-            <Menu size={22} />
-          </summary>
-          <nav className="absolute left-0 top-12 w-60 rounded-2xl bg-aubergine-900 p-2 shadow-lift" aria-label="Shop menu">
-            <Link href="/shop" className="block rounded-xl px-4 py-2.5 font-bold hover:bg-white/10">
-              All products
-            </Link>
-            {NAV.map((n) => (
-              <Link key={n.href} href={n.href} className="block rounded-xl px-4 py-2.5 font-semibold text-aubergine-200 hover:bg-white/10 hover:text-white">
-                {n.label}
-              </Link>
-            ))}
-          </nav>
-        </details>
+        <MobileMenu links={NAV} />
 
         <Logo name={shopName} />
 
@@ -75,9 +62,7 @@ export function Header({ shopName }: { shopName: string }) {
         </form>
 
         <div className="ml-auto flex items-center gap-1 md:ml-0">
-          <Link href="/shop" className="btn btn-ghost btn-icon text-white hover:bg-white/10 md:hidden" aria-label="Search products">
-            <Search size={20} />
-          </Link>
+          <MobileSearch />
           <CartLink />
           <AccountMenu />
         </div>
