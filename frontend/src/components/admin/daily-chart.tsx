@@ -8,7 +8,7 @@ type Day = Dashboard["daily"][number];
 type Metric = "orders" | "revenue";
 
 const W = 600;
-const H = 220;
+const H = 160;
 const PAD = { top: 12, right: 8, bottom: 28, left: 44 };
 
 function dayLabel(iso: string): string {
@@ -56,7 +56,7 @@ export function DailyChart({ daily }: { daily: Day[] }) {
       {view === "chart" ? (
         <svg
           viewBox={`0 0 ${W} ${H}`}
-          className="h-auto w-full"
+          className="mx-auto h-auto w-full max-w-2xl"
           role="img"
           aria-label={`${metric === "orders" ? "Orders" : "Sales"} per day for the last ${daily.length} days: ${fmt(total)} in total. Switch to the table for each day.`}
         >

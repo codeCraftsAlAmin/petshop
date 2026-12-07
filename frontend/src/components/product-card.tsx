@@ -29,7 +29,12 @@ export function ProductCard({ product, priority = false }: { product: Product; p
             {product.name}
           </Link>
         </h3>
-        <div className="mt-auto flex items-end justify-between gap-2 pt-1">
+        {product.in_stock ? (
+          <p className={`mt-auto text-xs font-bold ${product.stock <= 5 ? "text-warn" : "text-ink-soft"}`}>
+            {product.stock <= 5 ? `Only ${product.stock} left` : `${product.stock} in stock`}
+          </p>
+        ) : null}
+        <div className={`flex items-end justify-between gap-2 ${product.in_stock ? "" : "mt-auto"}`}>
           <Price price={product.price} compareAt={product.compare_at_price} />
           <QuickAdd product={product} />
         </div>

@@ -19,6 +19,7 @@ from app.deps import (
     ip_limit,
     set_auth_cookies,
 )
+from app.email_templates import otp_email, reset_email
 from app.mailer import send_email
 from app.models import User, now
 from app.schemas import (
@@ -55,12 +56,8 @@ async def _send_otp(store: Store, email: str, name: str) -> None:
     settings = get_settings()
     code = new_otp()
     await store.otp_set(f"otp:{email}", keyed_hash("otp", email, code), settings.otp_ttl_seconds)
-    await send_email(
-        email,
-        f"Your {settings.shop_name} verification code",
-        f"Hi {name},\n\nYour verification code is {code}. It expires in {settings.otp_ttl_seconds // 60} minutes.\n"
-        "If you didn't ask for this, you can ignore this email.\n",
-    )
+    text, html = otp_email(settings.shop_name, name, code, settings.otp_ttl_seconds // 60)
+    await send_email(email, f"Your {settings.shop_name} verification code", text, html)
 
 
 async def _login(response: Response, store: Store, user: User) -> None:
@@ -197,13 +194,13 @@ async def forgot_password(
         token = new_token()
         await store.set(f"reset:{sha256(token)}", str(user.id), settings.reset_ttl_seconds)
         await store.set(f"reset_user:{user.id}", sha256(token), settings.reset_ttl_seconds)
-        await send_email(
-            user.email,
-            f"Reset your {settings.shop_name} password",
-            f"Hi {user.full_name},\n\nUse this link to choose a new password (valid for "
-            f"{settings.reset_ttl_seconds // 60} minutes):\n{settings.site_url}/reset-password?token={token}\n\n"
-            "If you didn't ask for this, you can ignore this email.\n",
+        text, html = reset_email(
+            settings.shop_name,
+            user.full_name,
+            f"{settings.site_url}/reset-password?token={token}",
+            settings.reset_ttl_seconds // 60,
         )
+        await send_email(user.email, f"Reset your {settings.shop_name} password", text, html)
     return Message(detail=GENERIC_RESET)
 
 
