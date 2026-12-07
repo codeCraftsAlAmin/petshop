@@ -1,4 +1,4 @@
-import { Menu, PawPrint, Search } from "lucide-react";
+import { Menu, Search } from "lucide-react";
 import Link from "next/link";
 import { AccountMenu, CartLink } from "./header-client";
 
@@ -11,13 +11,18 @@ const NAV = [
   { href: "/shop?group=hygiene", label: "Hygiene" },
 ];
 
-export function Logo({ name, light = true }: { name: string; light?: boolean }) {
+export function Logo({ name, size = "md" }: { name: string; size?: "md" | "lg" }) {
   return (
-    <Link href="/" className={`inline-flex items-center gap-2.5 text-xl font-extrabold tracking-tight ${light ? "text-white" : "text-aubergine-900"}`}>
-      <span className="grid size-9 place-items-center rounded-2xl bg-cyan-400 text-aubergine-950">
-        <PawPrint size={20} strokeWidth={2.4} aria-hidden />
-      </span>
-      {name}
+    <Link href="/" className="inline-flex items-center" aria-label={`${name} — home`}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/logo.webp"
+        alt={name}
+        width={640}
+        height={171}
+        className={size === "lg" ? "h-14 w-auto" : "h-10 w-auto"}
+        decoding="async"
+      />
     </Link>
   );
 }

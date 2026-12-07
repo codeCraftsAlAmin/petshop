@@ -8,7 +8,7 @@ export function Footer({ shopName, whatsapp }: { shopName: string; whatsapp: str
     <footer className="mt-20 bg-aubergine-900 text-aubergine-200">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr]">
         <div className="space-y-4">
-          <Logo name={shopName} />
+          <Logo name={shopName} size="lg" />
           <p className="max-w-sm text-sm leading-relaxed">
             Pet food, accessories and care supplies for cats, dogs and birds, delivered across Sylhet. Order here, confirm on WhatsApp, pay when it arrives.
           </p>

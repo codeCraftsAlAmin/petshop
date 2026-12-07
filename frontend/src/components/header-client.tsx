@@ -38,7 +38,7 @@ export function AccountMenu() {
       </summary>
       <div className="absolute right-0 top-12 w-56 rounded-2xl bg-aubergine-900 p-2 text-sm font-semibold shadow-lift">
         {user.role === "ADMIN" ? (
-          <Link href="/admin" className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-cyan-300 hover:bg-white/10">
+          <Link href="/admin" target="_blank" rel="noopener" className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-cyan-300 hover:bg-white/10">
             <LayoutDashboard size={17} aria-hidden /> Admin panel
           </Link>
         ) : null}
